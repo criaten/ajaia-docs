@@ -22,7 +22,7 @@ Ajaia AI-Native Assessment: lightweight collaborative document editor.
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # 11 tests
+npm test           # 13 tests
 ```
 
 Node 20 or newer. No database server, no API keys, nothing to pay for.
@@ -77,7 +77,7 @@ deploy or restart. Documents you create during a session persist for that sessio
 - Persistence across refresh, sign-out and sign-in, with formatting preserved.
 - Validation and readable errors: empty title, oversized content, unsupported file type, empty file,
   wrong password, unknown email, self-share.
-- 11 automated tests, all passing.
+- 13 automated tests, all passing.
 
 ## What is incomplete
 

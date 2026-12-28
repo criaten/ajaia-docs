@@ -16,7 +16,7 @@ API was required by the app itself.
 - **The HTML sanitiser and the Markdown converter.** Both are fiddly, edge-case heavy, and easy to
   get subtly wrong. Generating a first version and then testing it against attack strings was much
   faster than writing it from scratch.
-- **The test suite.** 11 end-to-end tests against the real app with an in-memory database, including
+- **The test suite.** 13 end-to-end tests against the real app with an in-memory database, including
   the sharing matrix (owner, editor, viewer, outsider, self-share, unknown email) and the `.docx`
   fixture. This is the part I would normally skip under time pressure, and AI made it cheap enough
   to keep.
@@ -48,9 +48,9 @@ API was required by the app itself.
 
 ## How correctness, UX and reliability were verified
 
-- **Automated tests** (`npm test`): 11 tests, all passing, covering auth, CRUD, formatting round-trip,
+- **Automated tests** (`npm test`): 13 tests, all passing, covering auth, CRUD, formatting round-trip,
   sanitisation, validation, the full sharing matrix, viewer read-only enforcement, and imports
-  (`.md`, `.txt`, `.docx`, unsupported type, empty file).
+  (`.md`, `.txt`, `.docx`, unsupported type, empty file, unicode file names, oversized payloads).
 - **A scripted browser walkthrough** in headless Chrome: sign in as Amaar, edit a document with the
   toolbar, share it with Sara, sign out, sign in as Sara, open it from "Shared with me", sign back in
   as Amaar, and assert the edit is still there. The screenshots in `docs/screenshots/` are frames from

@@ -124,7 +124,7 @@ user, `413` payload too large, `415` unsupported file type).
 npm test
 ```
 
-`node --test` against the real Express app with an in-memory SQLite database. 11 tests cover:
+`node --test` against the real Express app with an in-memory SQLite database. 13 tests cover:
 
 - login success and failure, and rejection of unauthenticated requests
 - create, rename, save and reopen, asserting that `<h1>`, `<b>`, `<i>`, `<u>`, `<ul>`, `<ol>` survive the round trip
@@ -135,6 +135,8 @@ npm test
 - markdown import creates a formatted document; import into an existing document appends
 - unsupported file type (`415`), empty file (`400`), missing file name (`400`)
 - `.docx` upload is converted to rich text (fixture in `test/fixtures/sample.docx`)
+- unicode file names survive import (Arabic file name, title and content)
+- oversized content (`413` `content_too_large`) and oversized uploads (`413` `payload_too_large`)
 
 ---
 

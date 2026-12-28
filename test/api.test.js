@@ -346,3 +346,41 @@ test('docx upload is converted to editable rich text', async () => {
   assert.match(imported.data.document.content, /Sample docx from Word/);
   assert.match(imported.data.document.content, /<strong>Bold paragraph<\/strong>/);
 });
+
+test('unicode file names survive the import round trip', async () => {
+  const { cookie } = await login('amaar@ajaia.dev');
+  const imported = await call('/api/import', {
+    method: 'POST',
+    cookie,
+    headers: { 'content-type': 'text/markdown', 'x-filename': encodeURIComponent('ملاحظات-الاجتماع.md') },
+    raw: '# عنوان\n\nنص عربي'
+  });
+
+  assert.equal(imported.res.status, 201);
+  assert.equal(imported.data.document.title, 'ملاحظات الاجتماع');
+  assert.ok(imported.data.document.content.includes('نص عربي'));
+  assert.equal(imported.data.document.imports[0].filename, 'ملاحظات-الاجتماع.md');
+});
+
+test('oversized content and oversized uploads are rejected with 413', async () => {
+  const { cookie } = await login('amaar@ajaia.dev');
+  const created = await call('/api/documents', { method: 'POST', cookie, body: { title: 'Too big' } });
+  const id = created.data.document.id;
+
+  const bigContent = await call(`/api/documents/${id}`, {
+    method: 'PATCH',
+    cookie,
+    body: { content: '<p>' + 'x'.repeat(600 * 1024) + '</p>' }
+  });
+  assert.equal(bigContent.res.status, 413);
+  assert.equal(bigContent.data.error.code, 'content_too_large');
+
+  const bigUpload = await call('/api/import', {
+    method: 'POST',
+    cookie,
+    headers: { 'content-type': 'text/plain', 'x-filename': encodeURIComponent('huge.txt') },
+    raw: 'y'.repeat(6 * 1024 * 1024)
+  });
+  assert.equal(bigUpload.res.status, 413);
+  assert.equal(bigUpload.data.error.code, 'payload_too_large');
+});

@@ -15,7 +15,8 @@ A small, full-stack collaborative document editor built for the Ajaia AI-Native 
 Create a document, write with basic rich text, import a file, share it with a teammate, and
 come back later with everything still there.
 
-Live demo: the Hugging Face Space linked in `SUBMISSION.md`. The same code runs locally with `npm install && npm start`.
+Live demo: **https://ajaia-docs-production-d5a0dfb0.up.railway.app** (free Railway plan, builds from the
+`Dockerfile`). The same code runs locally with `npm install && npm start`.
 
 This README is also the Space card, so it starts with the Spaces frontmatter above.
 
@@ -155,15 +156,15 @@ npm test
 
 ## Deploying
 
-The app is a single Node process with a SQLite file, so any container or Node host works. The free
-path used for this submission is **Render** (free web service, no card). Steps are in
-[`docs/DEPLOY.md`](docs/DEPLOY.md); `render.yaml` describes the service so it can be deployed as a
-blueprint.
+The app is a single Node process with a SQLite file, so any container or Node host works. This
+submission runs on **Railway's free plan** (no card), built from the `Dockerfile` in the repository
+root. [`docs/DEPLOY.md`](docs/DEPLOY.md) documents that path, plus Render (`render.yaml`) as an
+alternative.
 
-Note on free hosting: the instance sleeps after inactivity (first request afterwards is slow) and
-its filesystem is ephemeral, so the SQLite file is recreated and reseeded on each deploy or
-restart. That is fine for a review session; a persistent disk or Postgres is the fix, and it is
-called out in `ARCHITECTURE.md`.
+Note on free hosting: the service sleeps after a few minutes without traffic (the first request
+afterwards takes 20 to 40 seconds) and its filesystem is ephemeral, so the SQLite file is recreated
+and reseeded on each deploy or restart. That is fine for a review session; a persistent volume or
+Postgres is the fix, and it is called out in `ARCHITECTURE.md`.
 
 ---
 

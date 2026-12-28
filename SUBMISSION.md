@@ -11,8 +11,8 @@ Ajaia AI-Native Assessment: lightweight collaborative document editor.
 | Architecture note | `ARCHITECTURE.md` | Scope decisions, data model, trade-offs, what comes next |
 | AI workflow note | `AI_WORKFLOW.md` | Tools used, where AI helped, what was changed or rejected, how it was verified |
 | This file | `SUBMISSION.md` | What is included, how to review, what is missing |
-| Live URL | see "Deployment" below | Free Render deployment |
-| Walkthrough video | see "Walkthrough video" below | 3 to 5 minutes |
+| Live URL | https://ajaia-docs-production-d5a0dfb0.up.railway.app | Free Railway deployment, no card |
+| Walkthrough video | `docs/ajaia-docs-walkthrough.mp4` | 3 minutes 22 seconds, narrated with captions |
 | Screenshots | `docs/screenshots/01` to `08` | Login, editor, formatting, sharing, shared view, reopen, mobile |
 | Demo GIF | `docs/demo.gif` | The same flow as a short animation |
 | Deployment steps | `docs/DEPLOY.md` | Exactly how the live URL was produced |
@@ -52,18 +52,22 @@ Suggested review path, about 2 minutes:
 
 ## Deployment
 
-The live URL is deployed on Render's free tier from the `criaten/ajaia-docs` GitHub repository, using
-`render.yaml` or the manual steps in `docs/DEPLOY.md`.
+**Live URL: https://ajaia-docs-production-d5a0dfb0.up.railway.app**
 
-<!-- LIVE_URL -->
+Deployed from the `criaten/ajaia-docs` GitHub repository on Railway's free plan (no card). It builds
+from the `Dockerfile` in the repository root. Steps and alternatives are in `docs/DEPLOY.md`.
 
-Free-tier note for reviewers: the instance sleeps when idle, so the first request can take 20 to 40
-seconds. It also has an ephemeral filesystem, so the SQLite file is recreated and reseeded on each
-deploy or restart. Documents you create during a session persist for that session.
+Free-tier notes for reviewers: the service sleeps after a few minutes without traffic, so the first
+request can take 20 to 40 seconds to wake. The container filesystem is ephemeral, so the SQLite file
+is recreated and reseeded on each deploy or restart: you always land on a working app with the four
+demo accounts and the seeded documents, but documents you create are lost when the service restarts.
 
 ## Walkthrough video
 
-<!-- VIDEO_URL -->
+`docs/ajaia-docs-walkthrough.mp4` (3 minutes 22 seconds, 1920x1200, narrated, captions burned in).
+It walks through the editing loop, the import, the sharing handoff between two accounts, the scope
+cuts, and how AI was used and verified. The shot list and narration script are in
+`docs/VIDEO_SCRIPT.md`.
 
 ## What works
 

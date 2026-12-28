@@ -1,4 +1,7 @@
-# Deploying to Render (free tier)
+# Deploying
+
+Two paths are documented here. Hugging Face Spaces is the one used for this submission, because it
+is free and needs no card. Render is kept for reference, with its card requirement noted.
 
 Target: a public URL on Render's free web service, built from the GitHub repository, with no card and
 no paid add-ons.
@@ -13,6 +16,20 @@ no paid add-ons.
 
 `render.yaml` in the repository root describes exactly this, so the repository can be deployed as a
 blueprint. The manual route works the same way.
+
+## Hugging Face Spaces (used for the submission)
+
+Free, no card, public URL, Docker SDK.
+
+1. Create a public Space: SDK **Docker**, hardware CPU basic (free), name `ajaia-docs`.
+2. Push the repository to the Space remote:
+   `git push https://<user>:<write-token>@huggingface.co/spaces/<user>/ajaia-docs main`
+   (a write token from Settings, Access Tokens; delete it after the push).
+3. The Space builds from the `Dockerfile`. The app listens on `0.0.0.0:7860` and stores SQLite at
+   `/tmp/ajaia/ajaia.db`, which is writable and ephemeral, so the database is reseeded on restart.
+4. First build takes a few minutes. Watch the build log, then open the Space URL.
+
+## Render (free tier, requires a card on file)
 
 ## Steps
 

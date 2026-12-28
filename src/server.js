@@ -17,7 +17,7 @@ const app = createApp({
   demoPassword: process.env.DEMO_PASSWORD || DEFAULT_DEMO_PASSWORD
 });
 
-app.listen(port, () => {
+app.listen(port, '0.0.0.0', () => {
   console.log(`Ajaia Docs running at http://localhost:${port}`);
   console.log(`Database: ${databaseFile}${seeded ? ' (seeded demo data)' : ''}`);
   console.log(`Demo password for every seeded account: ${process.env.DEMO_PASSWORD || DEFAULT_DEMO_PASSWORD}`);

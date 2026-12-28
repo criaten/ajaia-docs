@@ -1,10 +1,23 @@
+---
+title: Ajaia Docs
+emoji: 📝
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+short_description: Collaborative document editor with rich text, import and sharing
+---
+
 # Ajaia Docs
 
 A small, full-stack collaborative document editor built for the Ajaia AI-Native Assessment.
 Create a document, write with basic rich text, import a file, share it with a teammate, and
 come back later with everything still there.
 
-Live demo (once deployed): see `SUBMISSION.md`.
+Live demo: the Hugging Face Space linked in `SUBMISSION.md`. The same code runs locally with `npm install && npm start`.
+
+This README is also the Space card, so it starts with the Spaces frontmatter above.
 
 ---
 
